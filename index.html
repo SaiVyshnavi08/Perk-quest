@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BenefitQuest v3 — Game + Real Company Policies</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Perk Quest</h1>
+    <p>Play to understand your benefits — using your company’s real policies.</p>
+  </div>
+
+  <nav class="stats" aria-label="Player stats and controls">
+    <label class="upload">
+      <input id="cfgFile" type="file" accept="application/json" />
+      <span>Upload Company Policy JSON</span>
+    </label>
+
+    <div class="pill">Plan: <select id="planSelect" aria-label="Select plan"></select></div>
+    <div class="pill">Badges <b id="badgeCount">0</b>/<span id="badgeTotal">5</span></div>
+    <div class="pill">XP <b id="xp">0</b></div>
+    <div class="pill">Level <b id="lvl">1</b></div>
+    <button id="reset" class="btn-ghost" aria-label="Reset progress">Reset</button>
+
+    <!-- NEW: AI Advisor quick launcher -->
+    <button id="openAdvisor" class="btn primary" aria-label="Open AI Benefits Advisor">🤖 AI Advisor</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- Left: City map / doors -->
+  <aside class="map card">
+    <h2>🏙️ Benefit City</h2>
+    <p class="muted">Run to a door and press E (or bump into it) to enter a district.
+      Your selected plan & company rules will change the gameplay and numbers.</p>
+
+    <ul id="nav">
+      <li><button data-room="health"><span>1) Health Hub</span></button></li>
+      <li><button data-room="finance"><span>2) Finance Fortress</span></button></li>
+      <li><button data-room="wellness"><span>3) Wellness Garden</span></button></li>
+      <li><button data-room="travel"><span>4) Travel & Vacation</span></button></li>
+      
+    </ul>
+
+    <div class="progress" aria-label="City completion">
+      <div id="cityProgress" aria-hidden="true"></div>
+    </div>
+  </aside>
+
+  <!-- Middle: Room content -->
+  <section class="content card" aria-live="polite">
+    <div id="roomTitle" class="room-title">Choose a plan (top-right) then a district →</div>
+    <div id="room" class="room"></div>
+  </section>
+
+  <!-- Right: Personal summary (kept for JS hooks; app.js hides this and shows summary inside Finance) -->
+  <aside class="summary card">
+    <h2>📊 Personal Benefit Summary</h2>
+    <div id="summaryContent">
+      <p class="muted">Select a plan to see premium, deductible, HSA eligibility, PTO, match %, and more.</p>
+    </div>
+    <div class="actions">
+      <button id="printSummary" class="btn">Print / Save PDF</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <small>BenefitQuest v3 • Company-aware gameplay • Pure HTML/CSS/JS</small>
+</footer>
+
+<!-- AI Advisor Modal (content rendered by app.js) -->
+<div id="aiModal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="modal__dialog">
+    <div class="modal__head">
+      <h3 id="aiTitle">AI Benefits Advisor</h3>
+      <button id="aiClose" class="btn-ghost" aria-label="Close">✕</button>
+    </div>
+    <div id="aiBody" class="modal__body"></div>
+    <div class="modal__foot">
+      <button id="aiBack"  class="btn-ghost" disabled>Back</button>
+      <button id="aiNext"  class="btn">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- App -->
+<script src="./app.js"></script>
+</body>
+</html>
